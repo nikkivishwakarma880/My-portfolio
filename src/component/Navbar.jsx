@@ -10,6 +10,7 @@ import {
   FaSearch
 } from 'react-icons/fa';
 import { SlUserFemale } from "react-icons/sl";
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   return (
@@ -32,19 +33,19 @@ const Navbar = () => {
             {/* Navigation Links - Center */}
             <div className="hidden md:flex items-center space-x-1">
               {[
-                { name: 'Home', icon: FaHome },
-                { name: 'About Us', icon: FaInfoCircle },
-                { name: 'Services', icon: FaServicestack },
-                { name: 'Content', icon: FaEnvelope }
+                { name: 'Home', path:"/", icon: FaHome },
+                { name: 'About Us', path:"/about", icon: FaInfoCircle },
+                { name: 'Services', path:"/services", icon: FaServicestack },
+                { name: 'Content', path:"/content", icon: FaEnvelope }
               ].map((item) => (
-                <a
+                <Link
                   key={item.name}
-                  href="#"
+                  to={item.path}
                   className="flex items-center gap-2 px-4 py-2.5 text-gray-300 hover:text-white rounded-xl hover:bg-white/10 transition-all duration-300 text-sm font-medium group"
                 >
                   <item.icon className="text-lg text-sky-400 group-hover:text-sky-300 group-hover:scale-110 transition-all" />
                   <span className="group-hover:text-white transition-colors">{item.name}</span>
-                </a>
+                </Link>
               ))}
             </div>
 
